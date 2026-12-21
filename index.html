@@ -101,13 +101,10 @@
   /* ---------- photos ---------- */
   .photos{background:var(--ivory-2);}
   .photos h2{color:var(--purple-deep);}
-  .photo-grid{margin-top:44px;display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center;}
-  .photo-card{position:relative;}
-  .photo-frame{position:relative;border-radius:220px 220px 20px 20px;padding:10px;background:linear-gradient(160deg,var(--purple),var(--green) 60%,var(--gold));box-shadow:0 24px 60px -26px rgba(62,27,94,.45);}
-  .photo-frame img{display:block;width:100%;height:340px;object-fit:cover;object-position:top;border-radius:212px 212px 14px 14px;}
+  .photo-single{margin-top:44px;max-width:400px;margin-left:auto;margin-right:auto;}
+  .photo-frame{position:relative;border-radius:240px 240px 20px 20px;padding:10px;background:linear-gradient(160deg,var(--purple),var(--green) 60%,var(--gold));box-shadow:0 24px 60px -26px rgba(62,27,94,.45);}
+  .photo-frame img{display:block;width:100%;height:440px;object-fit:cover;object-position:top;border-radius:232px 232px 14px 14px;}
   .photo-frame .leaf{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);}
-  .photo-name{font-family:var(--script);font-size:34px;margin-top:30px;color:var(--purple-deep);}
-  .photo-sub{font-family:var(--body);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--green);margin-top:4px;}
 
   .hearts{margin-top:20px;color:var(--maroon);font-size:22px;letter-spacing:8px;}
 
@@ -155,8 +152,7 @@
   @media (max-width:600px){
     section{padding:70px 16px;}
     .frame{padding:36px 18px 32px;}
-    .photo-grid{grid-template-columns:1fr;gap:40px;}
-    .photo-frame img{height:320px;}
+    .photo-frame img{height:360px;}
   }
 </style>
 </head>
@@ -179,7 +175,7 @@
       officiant : "Solemnized by Pastor Gabriel Thomasraj & Pastor Reezor John Joseph",
       countdown : "2027-01-20T16:00:00",
       music : "amazing_grace.mp3",
-      photo1 : "photo-1.jpg", photo2 : "photo-2.jpg"
+      photo1 : "photo-1.jpg"
     };
   </script>
   <!-- =========================================== -->
@@ -261,22 +257,10 @@
           <circle cx="14" cy="86" r="3" fill="#5B2A86"/><circle cx="86" cy="86" r="3" fill="#6E1423"/>
         </svg>
       </div>
-      <div class="photo-grid">
-        <div class="photo-card reveal">
-          <div class="photo-frame">
-            <img id="ph1" src="photo-1.jpg" alt="Akash">
-            <svg class="leaf" width="70" height="40" viewBox="0 0 70 40" fill="none"><g fill="#8AA87C"><ellipse cx="20" cy="28" rx="5" ry="12" transform="rotate(-30 20 28)"/><ellipse cx="35" cy="20" rx="5" ry="12" transform="rotate(0 35 20)"/><ellipse cx="50" cy="28" rx="5" ry="12" transform="rotate(30 50 28)"/></g></svg>
-          </div>
-          <div class="photo-name" id="p1name">Akash</div>
-          <div class="photo-sub">The Groom</div>
-        </div>
-        <div class="photo-card reveal">
-          <div class="photo-frame">
-            <img id="ph2" src="photo-2.jpg" alt="Abinaya">
-            <svg class="leaf" width="70" height="40" viewBox="0 0 70 40" fill="none"><g fill="#8AA87C"><ellipse cx="20" cy="28" rx="5" ry="12" transform="rotate(-30 20 28)"/><ellipse cx="35" cy="20" rx="5" ry="12" transform="rotate(0 35 20)"/><ellipse cx="50" cy="28" rx="5" ry="12" transform="rotate(30 50 28)"/></g></svg>
-          </div>
-          <div class="photo-name" id="p2name">Abinaya</div>
-          <div class="photo-sub">The Bride</div>
+      <div class="photo-single reveal">
+        <div class="photo-frame">
+          <img id="ph1" src="photo-1.jpg" alt="Akash & Abinaya">
+          <svg class="leaf" width="70" height="40" viewBox="0 0 70 40" fill="none"><g fill="#8AA87C"><ellipse cx="20" cy="28" rx="5" ry="12" transform="rotate(-30 20 28)"/><ellipse cx="35" cy="20" rx="5" ry="12" transform="rotate(0 35 20)"/><ellipse cx="50" cy="28" rx="5" ry="12" transform="rotate(30 50 28)"/></g></svg>
         </div>
       </div>
       <div class="hearts reveal">✦ ❦ ✦</div>
@@ -371,10 +355,7 @@
   set('nSmall', INVITE.groom + ' & ' + INVITE.bride);
   set('fn', INVITE.groom + ' & ' + INVITE.bride);
   set('fDate', INVITE.shortDate);
-  set('p1name', INVITE.groom);
-  set('p2name', INVITE.bride);
   document.getElementById('ph1').src = INVITE.photo1;
-  document.getElementById('ph2').src = INVITE.photo2;
   document.title = INVITE.groom + ' & ' + INVITE.bride + ' — Wedding Invitation';
   document.getElementById('mapBtn').href  = INVITE.mapsCeremony;
   document.getElementById('mapBtn2').href = INVITE.mapsReception;
