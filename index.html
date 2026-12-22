@@ -435,10 +435,10 @@
 
     play(); // attempt autoplay on load (works on some desktop browsers)
 
-    // the natural first tap anywhere on the intro starts the music
-    function open(){ intro.classList.add('hidden'); play(); }
-    intro.addEventListener('click', open);
-    intro.addEventListener('touchstart', open, {passive:true});
+    // the natural first tap anywhere on the intro starts the music.
+    // (touchstart tries to start it early; click reliably hides the screen + plays)
+    intro.addEventListener('touchstart', function(){ play(); }, {passive:true});
+    intro.addEventListener('click', function(){ intro.classList.add('hidden'); play(); });
 
     // extra fallback: any scroll also starts music
     let unlocked = false;
