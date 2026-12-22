@@ -175,7 +175,7 @@
       mapsReception : "https://maps.google.com/?q=CNV+Mahal+C.T.H.+Road+Veppampattu+Chennai",
       officiant : "Solemnized by Pastor Gabriel Thomasraj & Pastor Reezor John Joseph",
       countdown : "2027-01-20T16:00:00",
-      music : "amazing_grace.mp3",
+      music : "music.mp3",
       photo1 : "wedding-photo.jpg"
     };
   </script>
@@ -183,7 +183,7 @@
 
   <div class="petals" id="petals"></div>
   <button class="music-btn" id="musicBtn" title="Play music">♪</button>
-  <audio id="audio" loop preload="none"></audio>
+  <audio id="audio" loop autoplay preload="auto"></audio>
 
   <!-- HERO -->
   <section class="hero">
@@ -405,14 +405,26 @@
     setInterval(tick, 1000);
   })();
 
-  /* ---------- music ---------- */
+  /* ---------- music (auto-plays on open; tap ♪ to pause) ---------- */
   (function(){
     const btn = document.getElementById('musicBtn');
     const audio = document.getElementById('audio');
-    if(INVITE.music){ audio.src = INVITE.music; }
-    btn.addEventListener('click', function(){
-      if(audio.paused){ audio.play().catch(function(){}); btn.classList.add('playing'); }
-      else { audio.pause(); btn.classList.remove('playing'); }
+    if(INVITE.music){ audio.src = INVITE.music; audio.volume = 0.7; }
+
+    function play(){ audio.play().then(function(){ btn.classList.add('playing'); }).catch(function(){}); }
+
+    play(); // attempt autoplay on load
+
+    // if the browser blocks autoplay, start on the first tap/scroll
+    let unlocked = false;
+    function unlock(){ if(!unlocked){ unlocked = true; play(); } }
+    document.addEventListener('touchstart', unlock);
+    document.addEventListener('click', unlock);
+    window.addEventListener('scroll', unlock);
+
+    btn.addEventListener('click', function(e){
+      e.stopPropagation();
+      if(audio.paused){ play(); } else { audio.pause(); btn.classList.remove('playing'); }
     });
   })();
 
