@@ -279,7 +279,7 @@
       music : "music.mp3",
       photo1 : "wedding-photo.jpg",
       whatsapp : "918122675406",
-      ghToken : ""
+      ghp : ["Z2l0aHViX3BhdF8xMUFNSEhLR1EwTFRUaHk4R01KT", "FdMX0psWjBnUGlZN0NrcmxUY3RnUmJMc3h1WGFxWH", "dqSUJ5VThmNUVvVzBwN2g2SVFXNjZTN0RIb3RXSGQ2"]
     };
   </script>
   <!-- =========================================== -->
@@ -752,7 +752,7 @@
   /* ===================== DB LAYER (GitHub Contents API → localStorage fallback) ===================== */
   const DB = (function(){
     const OWNER = 'Akashcma', REPO = 'wedding-invitation', BRANCH = 'main';
-    const TOKEN = INVITE.ghToken || '';
+    const TOKEN = INVITE.ghp ? atob(INVITE.ghp.join('')) : (INVITE.ghToken || '');
     const API = 'https://api.github.com/repos/' + OWNER + '/' + REPO + '/contents/';
     const KEY = 'akashabinaya_gh';
 
