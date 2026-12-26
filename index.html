@@ -60,12 +60,13 @@
   .wa-btn .halo{position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(37,211,102,.45);animation:waPulse 2.4s ease-out infinite;}
   @keyframes waPulse{0%{transform:scale(.9);opacity:.9;}100%{transform:scale(1.35);opacity:0;}}
 
-  /* ---------- front banner ---------- */
-  .banner{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:60px 20px;background:
+  /* ---------- front banner (full-screen cover; tap Open to reveal invitation) ---------- */
+  .banner{position:fixed;inset:0;z-index:200;display:flex;padding:40px 20px;overflow-y:auto;transition:opacity .75s ease, visibility .75s ease, transform .75s ease;background:
     radial-gradient(900px 500px at 50% 0%, rgba(122,63,168,.28), transparent 62%),
     radial-gradient(900px 520px at 50% 100%, rgba(198,161,75,.24), transparent 62%),
     linear-gradient(160deg,#2E1048 0%,#4A1F73 38%,#5B2A86 58%,#3E1B5E 100%);}
-  .banner-inner{position:relative;z-index:5;max-width:760px;width:100%;text-align:center;padding:64px 34px;border-radius:26px;background:rgba(251,245,234,.065);border:1px solid rgba(198,161,75,.5);box-shadow:0 40px 110px -34px rgba(0,0,0,.65), inset 0 0 90px rgba(198,161,75,.08);}
+  .banner.closed{opacity:0;visibility:hidden;pointer-events:none;transform:scale(1.07);}
+  .banner-inner{position:relative;z-index:5;max-width:760px;width:100%;margin:auto;text-align:center;padding:64px 34px;border-radius:26px;background:rgba(251,245,234,.065);border:1px solid rgba(198,161,75,.5);box-shadow:0 40px 110px -34px rgba(0,0,0,.65), inset 0 0 90px rgba(198,161,75,.08);}
   .banner-inner:before{content:"";position:absolute;inset:10px;border-radius:18px;border:1px solid rgba(228,201,126,.3);pointer-events:none;}
   .heart-emblem{width:74px;height:74px;border-radius:50%;margin:0 auto 22px;display:flex;align-items:center;justify-content:center;background:linear-gradient(140deg,var(--gold-light),var(--gold-dark));box-shadow:0 10px 30px rgba(198,161,75,.5);}
   .heart-emblem svg{width:34px;height:34px;fill:#2E1048;}
@@ -143,7 +144,7 @@
   .photos h2{color:var(--purple-deep);}
   .emblem-wrap{display:flex;justify-content:center;margin:8px 0 6px;}
   .emblem{width:110px;height:110px;}
-  .photo-single{margin-top:44px;max-width:400px;margin-left:auto;margin-right:20px;}
+  .photo-single{margin-top:44px;max-width:400px;margin-left:auto;margin-right:auto;}
   .photo-frame{position:relative;border-radius:240px 240px 20px 20px;padding:10px;background:linear-gradient(160deg,var(--purple-vivid),var(--purple) 45%,var(--gold));box-shadow:0 24px 60px -26px rgba(62,27,94,.5);}
   .photo-frame img{display:block;width:100%;height:440px;object-fit:cover;object-position:top;border-radius:232px 232px 14px 14px;}
   .photo-frame .leaf{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);}
@@ -238,6 +239,16 @@
   .modal-confirm{width:100%;margin-top:26px;padding:16px;border-radius:60px;border:none;cursor:pointer;background:var(--ivory-2);color:rgba(58,42,31,.45);font-family:var(--body);font-size:14px;font-weight:600;letter-spacing:.06em;transition:background .25s, color .25s;}
   .modal-confirm.ready{background:linear-gradient(140deg,#7A3FA8,#3E1B5E);color:var(--ivory);}
   .modal-confirm.done{background:linear-gradient(140deg,#5F7A4E,#41563A);color:var(--ivory);}
+  .guest-row{display:flex;align-items:center;justify-content:space-between;margin-top:20px;}
+  .stepper{display:flex;align-items:center;gap:16px;}
+  .step-btn{width:38px;height:38px;border-radius:50%;border:1px solid #d8d2cb;background:#fff;cursor:pointer;font-size:19px;line-height:1;display:flex;align-items:center;justify-content:center;color:#2a211a;transition:background .2s, transform .15s;}
+  .step-btn:hover{background:var(--ivory-2);}
+  .step-btn:active{transform:scale(.92);}
+  .step-btn:disabled{opacity:.35;cursor:default;}
+  .step-val{font-family:var(--body);font-size:18px;font-weight:600;min-width:22px;text-align:center;color:#2a211a;}
+  .modal-card textarea{width:100%;border:1px solid #d8d2cb;border-radius:12px;padding:14px 16px;font-family:var(--body);font-size:15px;color:#231a15;outline:none;resize:vertical;min-height:66px;margin-top:6px;}
+  .modal-card textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(122,63,168,.14);}
+  .modal-card textarea::placeholder{color:rgba(58,42,31,.4);}
 
   /* ---------- footer ---------- */
   .footer{background:var(--purple-deep);color:var(--ivory);padding:34px 22px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;}
@@ -247,6 +258,11 @@
 
   .reveal{opacity:0;transform:translateY(34px);transition:opacity .9s ease, transform .9s ease;}
   .reveal.visible{opacity:1;transform:none;}
+
+  /* ---------- pop-up flowers (bloom on scroll) ---------- */
+  .pop-flower{position:absolute;pointer-events:none;z-index:1;opacity:0;transform:scale(0);filter:drop-shadow(0 2px 4px rgba(91,42,134,.18));}
+  .pop-flower.bloom{animation:bloom .8s cubic-bezier(.34,1.56,.64,1) forwards;}
+  @keyframes bloom{0%{transform:scale(0) rotate(-40deg);opacity:0;}55%{transform:scale(1.35) rotate(8deg);opacity:.95;}100%{transform:scale(1) rotate(0deg);opacity:.88;}}
 
   @media (max-width:600px){
     section{padding:70px 16px;}
@@ -605,6 +621,18 @@
         <label class="opt"><input type="radio" name="attend" value="yes"><span class="dot">✓</span><span class="txt">I will attend</span></label>
         <label class="opt"><input type="radio" name="attend" value="no"><span class="dot">✕</span><span class="txt">Sorry, I can't make it</span></label>
       </div>
+      <div class="guest-row">
+        <label for="attGuests" style="margin-bottom:0;">Number of guests<br><span style="font-weight:400;font-size:11px;color:rgba(58,42,31,.5);">(including you)</span></label>
+        <div class="stepper">
+          <button class="step-btn" id="guestsMinus" type="button" aria-label="Fewer guests">−</button>
+          <span class="step-val" id="attGuests">1</span>
+          <button class="step-btn" id="guestsPlus" type="button" aria-label="More guests">+</button>
+        </div>
+      </div>
+      <div style="margin-top:18px;">
+        <label for="attMsg">Message to the couple</label>
+        <textarea id="attMsg" placeholder="Leave a note (optional)" maxlength="300"></textarea>
+      </div>
       <button class="modal-confirm" id="attConfirm" disabled>Confirm</button>
     </div>
   </div>
@@ -705,10 +733,15 @@
 
   /* ===================== FRONT BANNER OPEN ===================== */
   (function(){
+    const banner = document.getElementById('banner');
     const open = document.getElementById('bOpen');
     open.addEventListener('click', function(){
       if(window.__playMusic) window.__playMusic();
-      document.getElementById('hero').scrollIntoView({behavior:'smooth', block:'start'});
+      banner.classList.add('closed');
+      // reveal invitation + start auto-scroll after the fade-out
+      setTimeout(function(){
+        if(window.__startAutoScroll) window.__startAutoScroll();
+      }, 800);
     });
   })();
 
@@ -735,7 +768,33 @@
       }, 16);
     }
 
-    window.addEventListener('load', function(){ setTimeout(start, 3500); });
+    window.__startAutoScroll = start;
+  })();
+
+  /* ===================== POP-UP FLOWERS (bloom on scroll) ===================== */
+  (function(){
+    const glyphs = ['🌸','🌺','🌼','🌷','💮','❀','✿'];
+    const cols = ['#C6A14B','#E4C97E','#7A3FA8','#9C5BD0','#5B2A86','#8AA87C'];
+    document.querySelectorAll('section').forEach(function(sec){
+      const n = 3;
+      for(let i=0;i<n;i++){
+        const s = document.createElement('span');
+        s.className = 'pop-flower';
+        s.textContent = glyphs[Math.floor(Math.random()*glyphs.length)];
+        s.style.left = (6 + Math.random()*86).toFixed(1) + '%';
+        s.style.top = (8 + Math.random()*74).toFixed(1) + '%';
+        s.style.fontSize = (16 + Math.random()*18).toFixed(0) + 'px';
+        s.style.color = cols[Math.floor(Math.random()*cols.length)];
+        s.style.animationDelay = (Math.random()*0.35).toFixed(2) + 's';
+        sec.appendChild(s);
+      }
+    });
+    const io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('bloom'); io.unobserve(e.target); }
+      });
+    }, {threshold:.2});
+    document.querySelectorAll('.pop-flower').forEach(function(f){ io.observe(f); });
   })();
 
   /* ===================== REVEAL ON SCROLL ===================== */
@@ -893,7 +952,19 @@
     const closeBtn = document.getElementById('attClose');
     const confirmBtn = document.getElementById('attConfirm');
     const nameEl = document.getElementById('attName');
+    const msgEl = document.getElementById('attMsg');
+    const guestsVal = document.getElementById('attGuests');
+    const minusBtn = document.getElementById('guestsMinus');
+    const plusBtn = document.getElementById('guestsPlus');
     const radios = document.querySelectorAll('input[name="attend"]');
+    let guests = 1;
+
+    function setGuests(n){
+      guests = Math.max(1, Math.min(20, n));
+      guestsVal.textContent = guests;
+      minusBtn.disabled = (guests <= 1);
+      plusBtn.disabled = (guests >= 20);
+    }
 
     function check(){
       const ok = nameEl.value.trim().length > 0;
@@ -908,12 +979,15 @@
     modal.addEventListener('click', function(e){ if(e.target === modal) modal.classList.remove('open'); });
     nameEl.addEventListener('input', check);
     radios.forEach(function(r){ r.addEventListener('change', check); });
+    minusBtn.addEventListener('click', function(){ setGuests(guests - 1); });
+    plusBtn.addEventListener('click', function(){ setGuests(guests + 1); });
+    setGuests(1);
 
     confirmBtn.addEventListener('click', async function(){
       if(!check()) return;
       const picked = Array.prototype.find.call(radios, function(r){ return r.checked; }).value;
       confirmBtn.disabled = true; confirmBtn.textContent = 'Recording…';
-      await DB.rsvp.add({name:nameEl.value.trim(), attend:picked, time:Date.now()});
+      await DB.rsvp.add({name:nameEl.value.trim(), attend:picked, guests:guests, message:msgEl.value.trim(), time:Date.now()});
       confirmBtn.classList.remove('ready');
       confirmBtn.classList.add('done');
       confirmBtn.textContent = picked === 'yes' ? '✓ Thank you — see you there!' : 'Thank you for letting us know';
@@ -922,7 +996,8 @@
         confirmBtn.classList.remove('done');
         confirmBtn.textContent = 'Confirm';
         confirmBtn.disabled = false;
-        nameEl.value = ''; radios.forEach(function(r){ r.checked = false; });
+        nameEl.value = ''; msgEl.value = ''; radios.forEach(function(r){ r.checked = false; });
+        setGuests(1);
         check();
       }, 2400);
     });
